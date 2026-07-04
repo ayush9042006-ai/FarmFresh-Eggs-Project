@@ -1,5 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import SearchBar from "@/components/SearchBar";
+import Categories from "@/components/Categories";
 import Features from "@/components/Features";
 import Products from "@/components/Products";
 import About from "@/components/About";
@@ -12,6 +14,8 @@ export default function Home() {
         <>
             <Navbar />
             <Hero />
+            <SearchBar />
+            <Categories />
             <Features />
             <Products />
             <About />
