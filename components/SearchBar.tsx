@@ -1,11 +1,19 @@
+"use client";
+
+import { useSearch } from "@/context/SearchContext";
+
 export default function SearchBar() {
+    const { search, setSearch } = useSearch();
+
     return (
-        <section className="py-8 bg-orange-50">
-            <div className="max-w-4xl mx-auto px-8">
+        <section className="bg-white py-8 shadow-sm">
+            <div className="max-w-7xl mx-auto px-8">
                 <input
                     type="text"
-                    placeholder="🔍 Search eggs..."
-                    className="w-full border rounded-xl p-4 text-lg focus:outline-none focus:ring-2 focus:ring-orange-400"
+                    placeholder="🔍 Search fresh eggs..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full border-2 border-orange-300 rounded-xl px-5 py-4 text-lg focus:outline-none focus:border-orange-500"
                 />
             </div>
         </section>
