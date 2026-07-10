@@ -1,18 +1,18 @@
-import React from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
+import { ProductProvider } from "@/context/ProductContext";
 import { AuthProvider } from "@/context/AuthContext";
-import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
-import SearchProvider from "@/context/SearchContext";
-import { OrderProvider } from "@/context/OrderContext";
+import { CartProvider } from "@/context/CartContext";
+import { SearchProvider } from "@/context/SearchContext";
 
 export const metadata: Metadata = {
     title: "FarmFresh Eggs",
-    description: "Fresh Farm Eggs Delivered to Your Doorstep",
+    description: "Farm Fresh Eggs Delivered to Your Home",
 };
 
 export default function RootLayout({
@@ -23,18 +23,33 @@ export default function RootLayout({
     return (
         <html lang="en">
         <body>
-        <AuthProvider>
-            <WishlistProvider>
-                <CartProvider>
-                    <OrderProvider>
+
+        <ProductProvider>
+
+            <AuthProvider>
+
+                <WishlistProvider>
+
+                    <CartProvider>
+
                         <SearchProvider>
+
                             <Navbar />
+
                             {children}
+
+                            <Footer />
+
                         </SearchProvider>
-                    </OrderProvider>
-                </CartProvider>
-            </WishlistProvider>
-        </AuthProvider>
+
+                    </CartProvider>
+
+                </WishlistProvider>
+
+            </AuthProvider>
+
+        </ProductProvider>
+
         </body>
         </html>
     );

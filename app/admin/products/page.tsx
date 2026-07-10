@@ -1,62 +1,49 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { useProducts } from "@/context/ProductContext";
 
-const products = [
-    {
-        id: 1,
-        name: "White Eggs",
-        price: 180,
-        stock: "In Stock",
-    },
-    {
-        id: 2,
-        name: "Brown Eggs",
-        price: 220,
-        stock: "In Stock",
-    },
-    {
-        id: 3,
-        name: "Country Eggs",
-        price: 300,
-        stock: "Limited Stock",
-    },
-];
+export default function AdminProductsPage() {
+    const { products, deleteProduct } = useProducts();
 
-export default function ProductsPage() {
     return (
-        <main className="min-h-screen bg-gray-100 p-10">
+        <main className="min-h-screen bg-orange-50 py-10 px-6">
 
             <div className="max-w-7xl mx-auto">
 
-                <div className="flex justify-between items-center mb-8">
+                {/* Heading */}
+
+                <div className="flex items-center justify-between mb-8">
 
                     <h1 className="text-4xl font-bold text-orange-500">
                         🥚 Manage Products
                     </h1>
 
-                    <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl">
+                    <Link
+                        href="/admin/products/add"
+                        className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-semibold transition"
+                    >
                         + Add Product
-                    </button>
+                    </Link>
 
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+                {/* Products Table */}
+
+                <div className="overflow-x-auto bg-white rounded-2xl shadow-lg">
 
                     <table className="w-full">
 
-                        <thead className="bg-orange-100">
+                        <thead className="bg-orange-500 text-white">
 
                         <tr>
-
-                            <th className="text-left p-4">ID</th>
-
-                            <th className="text-left p-4">Product</th>
-
-                            <th className="text-left p-4">Price</th>
-
-                            <th className="text-left p-4">Stock</th>
-
-                            <th className="text-left p-4">Actions</th>
-
+                            <th className="p-4 text-left">Image</th>
+                            <th className="p-4 text-left">Product</th>
+                            <th className="p-4 text-left">Price</th>
+                            <th className="p-4 text-left">Stock</th>
+                            <th className="p-4 text-left">Rating</th>
+                            <th className="p-4 text-center">Actions</th>
                         </tr>
 
                         </thead>
@@ -67,34 +54,72 @@ export default function ProductsPage() {
 
                             <tr
                                 key={product.id}
-                                className="border-t"
+                                className="border-b hover:bg-orange-50"
                             >
 
-                                <td className="p-4">
-                                    {product.id}
-                                </td>
+                                {/* Image */}
 
                                 <td className="p-4">
+
+                                    <div className="relative w-16 h-16">
+
+                                        <Image
+                                            src={product.image}
+                                            alt={product.name}
+                                            fill
+                                            sizes="64px"
+                                            className="object-cover rounded-lg"
+                                        />
+
+                                    </div>
+
+                                </td>
+
+                                {/* Product */}
+
+                                <td className="p-4 font-semibold">
                                     {product.name}
                                 </td>
 
-                                <td className="p-4">
+                                {/* Price */}
+
+                                <td className="p-4 text-orange-600 font-bold">
                                     ₹{product.price}
                                 </td>
+
+                                {/* Stock */}
 
                                 <td className="p-4">
                                     {product.stock}
                                 </td>
 
-                                <td className="p-4 flex gap-3">
+                                {/* Rating */}
 
-                                    <button className="bg-blue-500 text-white px-4 py-2 rounded-lg">
-                                        Edit
-                                    </button>
+                                <td className="p-4">
+                                    ⭐ {product.rating}
+                                </td>
 
-                                    <button className="bg-red-500 text-white px-4 py-2 rounded-lg">
-                                        Delete
-                                    </button>
+                                {/* Actions */}
+
+                                <td className="p-4">
+
+                                    <div className="flex justify-center gap-3">
+
+                                        <Link
+                                            href={`/admin/products/edit/${product.id}`}
+                                            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition"
+                                        >
+                                            Edit
+                                        </Link>
+
+                                        <button
+                                            onClick={() => deleteProduct(product.id)}
+                                            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </div>
 
                                 </td>
 
@@ -102,18 +127,39 @@ export default function ProductsPage() {
 
                         ))}
 
+                        {products.length === 0 && (
+
+                            <tr>
+
+                                <td
+                                    colSpan={6}
+                                    className="text-center py-10 text-gray-500"
+                                >
+                                    No products found.
+                                </td>
+
+                            </tr>
+
+                        )}
+
                         </tbody>
 
                     </table>
 
                 </div>
 
-                <Link
-                    href="/admin"
-                    className="inline-block mt-8 text-orange-500 font-semibold hover:underline"
-                >
-                    ← Back to Dashboard
-                </Link>
+                {/* Back Button */}
+
+                <div className="mt-8">
+
+                    <Link
+                        href="/admin"
+                        className="text-orange-500 hover:underline font-semibold"
+                    >
+                        ← Back to Dashboard
+                    </Link>
+
+                </div>
 
             </div>
 

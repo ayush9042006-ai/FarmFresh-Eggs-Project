@@ -9,9 +9,9 @@ type SearchContextType = {
 
 const SearchContext = createContext<SearchContextType | undefined>(undefined);
 
-export default function SearchProvider({
-                                           children,
-                                       }: {
+export function SearchProvider({
+                                   children,
+                               }: {
     children: React.ReactNode;
 }) {
     const [search, setSearch] = useState("");
